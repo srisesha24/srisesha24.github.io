@@ -176,6 +176,17 @@
     });
   }
 
+  /* ---------- book: flip between front and back cover ---------- */
+  var book3d = document.getElementById('book3d');
+  var flipBtn = document.querySelector('.book-flip');
+  if (book3d && flipBtn) {
+    flipBtn.addEventListener('click', function () {
+      var back = book3d.classList.toggle('flipped');
+      flipBtn.setAttribute('aria-pressed', String(back));
+      flipBtn.textContent = back ? 'See the front cover' : 'See the back cover';
+    });
+  }
+
   /* ---------- ADDIE tabs ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.step'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
