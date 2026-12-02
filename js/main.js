@@ -340,6 +340,7 @@
         : 'GitHub could not be reached just now, so this is a saved list of projects.';
     }
     watchReveals(grid);
+    alignToHash();
   }
 
   function pickRepos(all) {
@@ -376,6 +377,38 @@
       })
       .catch(function () { renderRepos(FALLBACK, false); });
   }
+  /* ---------- land on the right section for links such as #book ---------- */
+  // Content that loads late (the project list, fonts) can move the page or cut
+  // a smooth scroll short. Until the visitor scrolls themselves, keep jumping
+  // straight to the section named in the address.
+  var root = document.documentElement;
+  var userMoved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+    window.addEventListener(type, function () { userMoved = true; }, { passive: true });
+  });
+  window.addEventListener('hashchange', function () { userMoved = false; });
+
+  function alignToHash() {
+    if (userMoved || location.hash.length < 2) return;
+    var target = null;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+    if (!target) return;
+    var wasSmooth = root.classList.contains('smooth');
+    root.classList.remove('smooth');
+    target.scrollIntoView();
+    if (wasSmooth) root.classList.add('smooth');
+  }
+
+  alignToHash();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignToHash);
+  window.addEventListener('load', function () {
+    alignToHash();
+    // Two frames later the jump has been painted, so smooth scrolling is safe.
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { root.classList.add('smooth'); });
+    });
+  });
+
   loadRepos();
 
   /* ---------- footer year ---------- */
