@@ -503,6 +503,26 @@ h2 { margin: 14px 0 18px; max-width: 15em; color: var(--h); font-size: clamp(1.6
 .book-points li::before { content: "\2713"; position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 24px; height: 24px; display: grid; place-items: center; background: var(--pink); border: 2px solid var(--ink); border-radius: 50%; font-size: .8rem; font-weight: 700; }
 .book-points li:nth-child(2)::before { background: var(--mint); }
 .book-points li:nth-child(3)::before { background: var(--sky); }
+.book-points li:nth-child(4)::before { background: var(--yellow); }
+.awards { margin-top: 84px; }
+.awards-title { font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.1; letter-spacing: -.02em; text-transform: uppercase; }
+.awards-grid { list-style: none; margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.award { overflow: hidden; background: #fff; border: var(--bw) solid var(--ink); border-radius: var(--r); box-shadow: 6px 6px 0 var(--ink); rotate: -1deg; transition: rotate .3s var(--ease), box-shadow .3s var(--ease); }
+.award:nth-child(2) { rotate: 1deg; }
+.award:hover { rotate: 0deg; box-shadow: 10px 10px 0 var(--ink); }
+.award img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: cover; background: #2b2b2b; border-bottom: var(--bw) solid var(--ink); }
+.award img.trophy { object-position: 50% 26%; }
+.award-body { padding: 16px 20px 22px; }
+.award-year { display: inline-block; padding: 1px 10px; background: var(--pink); border: 2px solid var(--ink); border-radius: 8px; font-family: var(--mono); font-size: .78rem; font-weight: 700; }
+.award:nth-child(2) .award-year { background: var(--mint); }
+.award:nth-child(3) .award-year { background: var(--sky); }
+.award h4 { margin: 10px 0 6px; font-size: 1.2rem; line-height: 1.2; }
+.award p { color: #4A4658; font-size: .95rem; }
+@media (max-width: 900px) {
+  .awards { margin-top: 64px; }
+  .awards-grid { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
+  .awards-title { text-align: center; }
+}
 .book-meta { margin-top: 22px; font-family: var(--mono); font-size: .82rem; font-weight: 700; }
 .facts a { color: inherit; font-weight: 700; }
 .cert-badges .seal:nth-child(7) { --c: var(--yellow); }
